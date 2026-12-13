@@ -503,15 +503,11 @@ a.chip:hover { border-color: var(--lav); }
 
 .lightbox {
   border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh;
-  opacity: 0; transform: scale(0.96);
-  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), overlay 260ms allow-discrete, display 260ms allow-discrete;
 }
 .lightbox[open] { opacity: 1; transform: none; }
-@starting-style { .lightbox[open] { opacity: 0; transform: scale(0.96); } }
-.lightbox::backdrop { background: rgb(14 12 20 / 0); transition: background-color 260ms ease, overlay 260ms allow-discrete, display 260ms allow-discrete; }
+.lightbox::backdrop { background: rgb(14 12 20 / 0.82); }
 .lightbox[open]::backdrop { background: rgb(14 12 20 / 0.78); }
-@starting-style { .lightbox[open]::backdrop { background: rgb(14 12 20 / 0); } }
-.lightbox img { max-height: 80vh; width: auto; border-radius: 14px; margin: 0 auto; }
+.lightbox img { max-height: 88vh; width: auto; border-radius: 14px; margin: 0 auto; }
 .lightbox p { color: #eeebf6; text-align: center; margin-top: 12px; }
 .lightbox .close {
   position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 999px;
@@ -704,7 +700,7 @@ header nav a, .contact a, .theme-toggle, .btn-ghost, .filters button, .pub-links
 /* ---------- Off the bench: sketches pop out slightly on hover ---------- */
 .gallery .art button { position: relative; transition: transform 260ms cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 260ms var(--ease-out); }
 .gallery .art button:hover, .gallery .art button:focus-visible {
-  transform: translateY(-4px) scale(1.04); z-index: 1;
+  transform: translateY(-6px) scale(1.1); z-index: 2;
   box-shadow: 0 14px 32px rgb(27 24 40 / 0.18), 0 3px 8px rgb(27 24 40 / 0.08);
 }
 [data-theme="dark"] .gallery .art button:hover { box-shadow: 0 14px 32px rgb(0 0 0 / 0.5); }

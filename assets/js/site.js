@@ -8,7 +8,7 @@
     root.dataset.theme = t;
     // S² tab icon: dark tile on the light theme, lavender tile on the dark theme
     const fav = document.getElementById('favicon');
-    if (fav) fav.href = `assets/favicon-${t === 'dark' ? 'dark' : 'light'}.svg`;
+    if (fav) fav.href = `assets/favicon-${t === 'dark' ? 'dark' : 'light'}.svg?v=3`;
     if (toggle) toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   };
   setTheme(root.dataset.theme || 'light');
@@ -238,7 +238,8 @@
     document.querySelectorAll('.art button').forEach((b) => {
       b.addEventListener('click', () => {
         const img = b.querySelector('img');
-        big.src = img.dataset.full || img.src;
+        big.src = img.currentSrc || img.src;            // show the sketch straight away
+        if (img.dataset.full) { const hi = new Image(); hi.onload = () => { if (box.open) big.src = hi.src; }; hi.src = img.dataset.full; }
         big.alt = img.alt;
         cap.textContent = b.closest('figure').querySelector('figcaption')?.textContent.trim() || '';
         box.showModal();

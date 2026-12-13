@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spanddhana-sara.github.io/sitemap.xml

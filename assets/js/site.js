@@ -250,8 +250,8 @@
       cards.forEach((img, i) => {
         let o = ((i - at) % n + n) % n; if (o > n / 2) o -= n;          // shortest way round the circle
         const d = Math.abs(o), s = Math.sign(o), step = narrow() ? 62 : 54;
-        img.style.transform = `translate(-50%, -50%) translateX(${s * Math.min(d, 2) * step}%) translateZ(${-d * 380}px) rotateY(${-s * Math.min(d, 2) * 34}deg)`;
-        img.style.opacity = d === 0 ? 1 : d === 1 ? (calm ? 0 : 0.28) : 0;   // side sketches sink into the dark
+        img.style.transform = `translate(-50%, -50%) translateX(${s * Math.min(d, 2) * step}%) translateZ(${-d * 380}px) rotateY(${-s * Math.min(d, 2) * 34}deg) scale(${d === 0 ? 1 : 0.8})`;
+        img.style.opacity = d === 0 ? 1 : d === 1 ? (calm ? 0 : 0.18) : 0;   // side sketches sink into the dark
         img.style.zIndex = String(10 - d);
         img.style.pointerEvents = d <= 1 ? 'auto' : 'none';
         img.classList.toggle('is-front', d === 0);
@@ -269,7 +269,7 @@
     items.forEach((b, i) => b.addEventListener('click', () => {
       cards.forEach((c) => { c.style.transition = 'none'; });           // open straight onto the clicked sketch
       show(i); box.showModal(); ring.offsetWidth; cards.forEach((c) => { c.style.transition = ''; });
-      const curEl = document.querySelector('.cursor'); if (curEl) box.append(curEl);   // the album sits in the top layer; bring the cursor with it
+      root.classList.add('album-open');   // the album sits in the top layer: use the normal pointer there
     }));
     box.querySelector('.prev').addEventListener('click', () => show(at - 1));
     box.querySelector('.next').addEventListener('click', () => show(at + 1));
@@ -283,6 +283,7 @@
     box.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
     box.querySelector('.close').addEventListener('click', () => box.close());
     box.addEventListener('click', (e) => { if (e.target === box || e.target === ring) box.close(); });
-    box.addEventListener('close', () => { const curEl = box.querySelector('.cursor'); if (curEl) document.body.append(curEl); });
+    box.addEventListener('close', () => root.classList.remove('album-open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { e.preventDefault(); box.close(); } });
   }
 })();

@@ -508,7 +508,7 @@ a.chip:hover { border-color: var(--lav); }
   border: 0; padding: 0; background: transparent; width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden;
 }
 .lightbox[open] { opacity: 1; transform: none; }
-.lightbox::backdrop { background: rgb(14 12 20 / 0.92); backdrop-filter: blur(6px); }
+.lightbox::backdrop { background: rgb(12 10 18 / 0.96); backdrop-filter: blur(10px); }
 
 /* Album ring: sketches sit on an imaginary circle; the front one glides back as the next swings forward */
 .lightbox .ring { position: relative; z-index: 0; pointer-events: none; height: calc(100dvh - 130px); margin-top: 60px; perspective: 1700px; }
@@ -579,6 +579,10 @@ a.chip:hover { border-color: var(--lav); }
 
 /* ---------- Cursor (fine pointers only, built by site.js) ---------- */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
+/* inside the album the custom cursor can't follow (top layer), so the normal pointer comes back */
+html.album-open .cursor { display: none; }
+html.has-cursor.album-open .lightbox, html.has-cursor.album-open .lightbox * { cursor: default !important; }
+html.has-cursor.album-open .lightbox button, html.has-cursor.album-open .lightbox .card:not(.is-front) { cursor: pointer !important; }
 .cursor { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity 200ms ease; }
 .cursor.is-on { opacity: 1; }
 .cursor-pos, .cursor-dot { position: absolute; left: 0; top: 0; will-change: transform; }

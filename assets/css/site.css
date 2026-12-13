@@ -696,3 +696,7 @@ header nav a, .contact a, .theme-toggle, .btn-ghost, .filters button, .pub-links
 @media (prefers-reduced-motion: reduce) {
   .mark .arc, .mark .squiggle, .wordmark:hover .mark .arc, .wordmark:hover .mark .squiggle, .wordmark:hover .pencil-body { animation: none; opacity: 1; stroke-dashoffset: 0; }
 }
+
+/* small links under a role (e.g. NUS ACM-W) */
+.role-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 0.9rem; }
+.role-links a { font-weight: 500; }

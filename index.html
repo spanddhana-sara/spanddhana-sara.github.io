@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spanddhana Sara · PhD student, NUS</title>
+  <meta name="description" content="Spanddhana Sara is a PhD student in Computer Science at the National University of Singapore, working on low-power systems: battery-free sensing, backscatter communication and opportunistic networks.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131119" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Spanddhana Sara">
+  <meta property="og:description" content="PhD student at NUS building low-power systems that run on almost nothing.">
+  <meta property="og:image" content="https://spanddhana-sara.github.io/images/portrait.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261211m">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 12 4l9.5 5.5L12 15z"/><path d="M6.5 12v4.2c1.6 1.5 3.4 2.3 5.5 2.3s3.9-.8 5.5-2.3V12"/><path d="M21.5 9.5V15"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.01M12 16v-5.5M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.2 16.5 13v3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 4 12l4 5M16 7l4 5-4 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.1l6.1-.7z"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 34 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 6q2.75-5 5.5 0t5.5 0 5.5 0 5.5 0 5.5 0 5.5 0"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="./" aria-label="Spanddhana Sara, home">
+      <svg class="mark mark-tag" viewBox="0 0 26 26" aria-hidden="true"><rect x="2.5" y="14" width="11" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="19" r="1.9" class="chip"/><path d="M8 14V8.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="arc a1" d="M11.4 6a3.6 3.6 0 0 1 0 5.2" fill="none" stroke-width="1.9" stroke-linecap="round"/><path class="arc a2" d="M14.4 3.8a6.6 6.6 0 0 1 0 9.6" fill="none" stroke-width="1.9" stroke-linecap="round"/><path class="arc a3" d="M17.4 1.6a9.6 9.6 0 0 1 0 14" fill="none" stroke-width="1.9" stroke-linecap="round"/></svg>
+      Spanddhana Sara
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-extra" href="#about">About</a>
+      <a class="nav-extra" href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a class="nav-extra" href="#background">Background</a>
+      <a href="personal.html">Off the bench</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="about" aria-labelledby="hero-name">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-name" class="enter" style="--i:0">Spanddhana Sara</h1>
+      <p class="role enter" style="--i:1">PhD student building low-power systems that run on <em>almost nothing</em>.</p>
+      <div class="bio enter" style="--i:2">
+        <p>I'm a first-year PhD student in Computer Science at the National University of Singapore (NUS), in the WEISER Lab with <a href="https://ambuj.se/">Prof. Ambuj Varshney</a>.</p>
+        <p>I work on low-power systems: battery-free sensing, backscatter communication, and wireless links that run on microwatts, built with LoRa and BLE. My thesis is heading towards opportunistic networks, where tiny devices borrow the phones and gateways around them to get their data home.</p>
+        <p>Before NUS, I spent my master's at IIIT Hyderabad teaching low-cost air pollution sensors to tell the truth, with machine learning.</p>
+      </div>
+      <ul class="contact enter" style="--i:3" aria-label="Contact and profiles">
+        <li><a href="mailto:spanddhanasara@u.nus.edu"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=dv7c888AAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/spanddhana-sara"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/spanddhana-sara"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li class="cv"><a href="cv.pdf"><svg aria-hidden="true"><use href="#i-file"/></svg>CV</a></li>
+      </ul>
+    </div>
+
+    <figure class="hero-figure enter" style="--i:1">
+      <img class="portrait" src="images/portrait.jpg?v=6" width="900" height="900" alt="Spanddhana Sara smiling on a beach, with the sea and white cliffs behind her.">
+    </figure>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="section" id="news" aria-labelledby="news-h">
+  <div class="wrap">
+    <div class="margin-head"><div>
+      <svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg>
+      <h2 id="news-h">News</h2>
+      <p>What's been happening, newest first.</p>
+    </div></div>
+
+    <div data-news>
+      <div class="filters" role="group" aria-label="Filter news">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All<span class="count"></span></button>
+        <button class="filter" type="button" data-filter="publication" aria-pressed="false">Publications<span class="count"></span></button>
+        <button class="filter" type="button" data-filter="award" aria-pressed="false">Awards<span class="count"></span></button>
+        <button class="filter" type="button" data-filter="milestone" aria-pressed="false">Milestones<span class="count"></span></button>
+      </div>
+
+      <div class="news-year">
+        <h3>2026</h3>
+        <ul class="news-list">
+          <li class="news-item" data-type="publication"><time datetime="2026-10">Oct</time><span class="dot" aria-hidden="true"></span>
+            <p>At <strong>ACM MobiCom 2026</strong> in Austin: <strong>Hark</strong> (full paper), the <strong>ZeCoST</strong> work-in-progress poster, and a demo on low-power data streaming with M² transceivers.</p></li>
+          <li class="news-item" data-type="publication"><time datetime="2026-10">Oct</time><span class="dot" aria-hidden="true"></span>
+            <p>My N2Women poster at MobiCom 2026: <em>Towards Infrastructure-Free, Battery-Free Sensing over Crowd-Sourced Tracking Networks</em>.</p></li>
+          <!-- TODO: add the month for the N2Women MobiCom 2026 travel grant -->
+          <li class="news-item" data-type="award"><time datetime="2026">&nbsp;</time><span class="dot" aria-hidden="true"></span>
+            <p>Received the <strong>N2Women Student Travel Grant</strong> for ACM MobiCom 2026.</p></li>
+          <li class="news-item" data-type="publication"><time datetime="2026-09">Sep</time><span class="dot" aria-hidden="true"></span>
+            <p><strong>Hark: Breaking Receiver Power Limits of LoRa</strong> was accepted at ACM MobiCom 2026.</p></li>
+          <li class="news-item" data-type="award"><time datetime="2026-08">Aug</time><span class="dot" aria-hidden="true"></span>
+            <p>M² received an <strong>Honorable Mention</strong> in the ISLPED 2026 low-power design contest.</p></li>
+          <li class="news-item" data-type="publication"><time datetime="2026-06">Jun</time><span class="dot" aria-hidden="true"></span>
+            <p>At <strong>ACM MobiSys 2026</strong>: my <strong>SenseTag</strong> demo of battery-free sensing AirTags, and <strong>M²</strong>, picked as a Featured Paper (10 of 305).</p></li>
+          <li class="news-item" data-type="award"><time datetime="2026-06">Jun</time><span class="dot" aria-hidden="true"></span>
+            <p>Our M² poster was <strong>Best Poster Runner-Up</strong> at MobiSys 2026.</p></li>
+          <li class="news-item" data-type="award"><time datetime="2026-06">Jun</time><span class="dot" aria-hidden="true"></span>
+            <p>Received the <strong>ASSET Symposium scholarship</strong> and an <strong>N2Women Travel Grant</strong> to attend MobiSys 2026.</p></li>
+          <li class="news-item" data-type="milestone"><time datetime="2026-01">Jan</time><span class="dot" aria-hidden="true"></span>
+            <p>Started my PhD in Computer Science at NUS with Prof. Ambuj Varshney, supported by the NUS PhD Research Scholarship.</p></li>
+        </ul>
+      </div>
+
+      <div class="news-year">
+        <h3>2024</h3>
+        <ul class="news-list">
+          <li class="news-item" data-type="publication"><time datetime="2024-11">Nov</time><span class="dot" aria-hidden="true"></span>
+            <p>Demoed <strong>GateHaul</strong> at ACM MobiCom 2024.</p></li>
+          <li class="news-item" data-type="milestone"><time datetime="2024-07">Jul</time><span class="dot" aria-hidden="true"></span>
+            <p>Finished my MS by Research at IIIT Hyderabad.</p></li>
+          <li class="news-item" data-type="award"><time datetime="2024-05">May</time><span class="dot" aria-hidden="true"></span>
+            <p>Design patent registered for a <strong>Smart Noise Pollution Monitoring Device</strong>, co-held with students I mentored.</p></li>
+          <li class="news-item" data-type="publication"><time datetime="2024-02">Feb</time><span class="dot" aria-hidden="true"></span>
+            <p>Our dense PM monitoring network paper, an Indian case study with 49 low-cost IoT monitors in Hyderabad, was published in <strong>Frontiers in the Internet of Things</strong>.</p></li>
+          <li class="news-item" data-type="milestone"><time datetime="2024-01">Jan</time><span class="dot" aria-hidden="true"></span>
+            <p>Joined Prof. Ambuj Varshney's group at NUS as a Research Assistant.</p></li>
+        </ul>
+      </div>
+
+      <div class="news-year">
+        <h3>2023</h3>
+        <ul class="news-list">
+          <li class="news-item" data-type="publication"><time datetime="2023-07-21">Jul</time><span class="dot" aria-hidden="true"></span>
+            <p>Published <em>The Application of Mobile Sensing to Detect CO and NO₂ Emission Spikes in Polluted Cities</em> in IEEE Access.</p></li>
+          <li class="news-item" data-type="milestone"><time datetime="2023-06">Jun</time><span class="dot" aria-hidden="true"></span>
+            <p>A summer at the University of Helsinki with Prof. Sasu Tarkoma, running ML on small devices for a Digital Twin project.</p></li>
+        </ul>
+      </div>
+
+      <button class="btn-ghost" type="button" data-news-more aria-expanded="false"><span>Show all</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--lav)"></i>Publication</span>
+        <span><i style="background:var(--ink)"></i>Award</span>
+        <span><i style="border:1.5px solid var(--ink-3)"></i>Milestone</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="section" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <div class="margin-head"><div>
+      <svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg>
+      <h2 id="research-h">Research</h2>
+      <p>Systems that run on almost nothing, and the networks they could build.</p>
+    </div></div>
+
+    <div class="themes">
+      <article class="theme">
+        <svg viewBox="0 0 72 72" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="18" y="22" width="36" height="30" rx="9" stroke="var(--ink)"/>
+          <rect x="29" y="31" width="12" height="12" rx="2" fill="var(--lav)"/>
+          <path d="M8 14a30 30 0 0 1 14-6M64 58a30 30 0 0 1-14 6" stroke="var(--lav)"/>
+          <path d="M4 8a40 40 0 0 1 16-6" stroke="var(--ink-3)" stroke-dasharray="2 4"/>
+        </svg>
+        <div>
+          <h3>Battery-free sensing</h3>
+          <p class="aside">Sensors that borrow someone else's radio.</p>
+          <p><strong>SenseTag</strong> is an AirTag-like sensing tag that never actually transmits. It backscatters an external 2.4 GHz carrier to produce BLE advertisements that Apple's Find My network accepts, so nearby Apple devices carry its data home. The sensor readings are folded into Find My's key generation, so passive BLE scanners can't read them.</p>
+          <div class="projects"><a class="chip" href="#pub-sensetag">SenseTag</a></div>
+        </div>
+      </article>
+
+      <article class="theme">
+        <svg viewBox="0 0 72 72" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 36q5-18 10 0t10 0 10 0 10 0 10 0 10 0" stroke="var(--lav)"/>
+          <path d="M6 56h60" stroke="var(--ink-3)" stroke-dasharray="2 4"/>
+          <path d="M30 14h12M36 14v8M28 22h16l-8 9z" stroke="var(--ink)"/>
+        </svg>
+        <div>
+          <h3>Microwatt wireless</h3>
+          <p class="aside">Staying on frequency without the power bill.</p>
+          <p>Low-power wireless devices often spend most of their budget just holding a stable frequency. <strong>M²</strong> is a SAW-stabilized tunnel diode oscillator that keeps a 434 MHz carrier within 2.10 ppm over 14 hours on 105 µW. <strong>Hark</strong> pairs a tunnel-diode front end with a digital wake-up pipeline to give LoRa an always-on receiver at 1.90 mW that still decodes frames from unmodified commercial transmitters.</p>
+          <div class="projects"><a class="chip" href="#pub-m2">M²</a><a class="chip" href="#pub-hark">Hark</a><a class="chip" href="#pub-zecost">ZeCoST</a></div>
+        </div>
+      </article>
+
+      <article class="theme">
+        <svg viewBox="0 0 72 72" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 52 32 22l26 12-18 24z" stroke="var(--ink-3)" stroke-dasharray="2 4"/>
+          <circle cx="14" cy="52" r="5" fill="var(--lav)"/>
+          <circle cx="32" cy="22" r="5" stroke="var(--ink)" fill="var(--bg)"/>
+          <circle cx="58" cy="34" r="5" stroke="var(--ink)" fill="var(--bg)"/>
+          <circle cx="40" cy="58" r="5" stroke="var(--ink)" fill="var(--bg)"/>
+        </svg>
+        <div>
+          <h3>Opportunistic networks</h3>
+          <p class="aside">Getting data home by hitchhiking.</p>
+          <p><strong>GateHaul</strong> is a gateway that uses existing backhauling networks, through Raspberry Pi-based AirTag emulation and backscatter, to get data out of embedded systems that have no connectivity of their own. My thesis builds from there: networks made from whatever devices happen to pass by, with the tag spending as little energy as possible.</p>
+          <div class="projects"><a class="chip" href="#pub-gatehaul">GateHaul</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="section" id="publications" aria-labelledby="pubs-h">
+  <div class="wrap">
+    <div class="margin-head"><div>
+      <svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg>
+      <h2 id="pubs-h">Publications</h2>
+      <p>Papers, demos and posters, with the hardware on show. The hardware is the fun part.</p>
+    </div></div>
+
+    <div>
+      <ul class="pubs">
+        <!-- Figure stacks: images live in images/papers/<paper>-<n>.webp.
+             The first <img class="slide is-active"> shows at rest; hover (or tap) steps through the rest.
+             -->
+
+        <!-- Hark -->
+        <li class="pub" id="pub-hark">
+          <button class="thumb slides" type="button" data-paper="Hark" aria-label="Figure 1 of 3 from the Hark paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/hark-1.webp" width="1030" height="387" alt="Overview of Hark: a LoRa frame arrives, a tunnel diode oscillator mixes it with its own carrier to an intermediate frequency, and a bandpass filter isolates it before it is amplified, digitized and demodulated by a microcontroller.">
+            <img class="slide" data-fit="contain" src="images/papers/hark-2.webp" width="459" height="376" alt="Hark PCB prototype: a purple tunnel diode front-end board and two green processing boards, labelled A, B and C." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/hark-4.webp" width="634" height="476" alt="Cabled test setup: a COTS LoRa transmitter feeds a COTS LoRa receiver and the tunnel diode front end through attenuators and splitters, with an emitter/interferer and a Signal Hound BB60C." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3><span class="tag">[Hark]</span>Hark: Breaking Receiver Power Limits of LoRa</h3>
+            <p class="authors">Amalinda Gamage, Pramuka Sooriya Patabandige, <strong>Spanddhana Sara</strong>, Ambuj Varshney</p>
+            <p class="venue"><b>ACM MobiCom 2026</b> · Full paper</p>
+            <div class="pub-links">
+              <a href="https://nws.sg/amalinda/publications/Gamage_Hark_MobiCom26.pdf">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <!-- TODO: add a project website link for Hark if there is one -->
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@inproceedings{gamage2026hark,
+  title     = {Hark: Breaking Receiver Power Limits of LoRa},
+  author    = {Gamage, Amalinda and Sooriya Patabandige, Pramuka and Sara, Spanddhana and Varshney, Ambuj},
+  booktitle = {Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking (MobiCom '26)},
+  year      = {2026}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+
+        <!-- M² -->
+        <li class="pub" id="pub-m2">
+          <button class="thumb slides" type="button" data-paper="M²" aria-label="Figure 1 of 4 from the M² paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/m2-1.webp" width="443" height="234" alt="The M² prototype board.">
+            <img class="slide" data-fit="contain" src="images/papers/m2-2.webp" width="1100" height="274" alt="Long-term stability of M² over 14 hours: centre frequency drift and carrier signal strength stay nearly flat." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/m2-3.webp" width="909" height="393" alt="Temperature test: an infrared lamp heats the oscillator, and a plot shows its frequency drift while heating from 26 to 70 °C and cooling back." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/m2-4.webp" width="884" height="734" alt="M² deployed in a busy food court and on a rooftop, with frequency drift plots comparing it to a classical tunnel diode oscillator." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3><span class="tag">[M²]</span>Microwatt Microwave (M²) Oscillator: Going Beyond the Delegation Architecture of Low-power Wireless Communication</h3>
+            <p class="authors">Pramuka Sooriya Patabandige*, Dhairya Shah*, Rajashekar Reddy Chinthalapani, <strong>Spanddhana Sara</strong>, Prabal Dutta, Ambuj Varshney</p>
+            <p class="venue"><b>ACM MobiSys 2026</b> · Full paper · *Equal contribution</p>
+            <ul class="badges">
+              <li class="badge award"><svg aria-hidden="true"><use href="#i-star"/></svg>Featured Paper (10 of 305)</li>
+              <li class="badge note">Companion poster: Best Poster Runner-Up</li>
+            </ul>
+            <div class="pub-links">
+              <a href="https://dl.acm.org/doi/10.1145/3745756.3809248">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a href="https://people.eecs.berkeley.edu/~prabal/pubs/papers/medaranga26micro.pdf">PDF<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <!-- TODO: add a project website link for M² if there is one -->
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@inproceedings{sooriyapatabandige2026m2,
+  title     = {Microwatt Microwave ({M}\textsuperscript{2}) Oscillator: Going Beyond the Delegation Architecture of Low-power Wireless Communication},
+  author    = {Sooriya Patabandige, Pramuka and Shah, Dhairya and Chinthalapani, Rajashekar Reddy and Sara, Spanddhana and Dutta, Prabal and Varshney, Ambuj},
+  booktitle = {Proceedings of the 24th Annual International Conference on Mobile Systems, Applications and Services (MobiSys '26)},
+  year      = {2026},
+  doi       = {10.1145/3745756.3809248}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+
+        <!-- SenseTag -->
+        <li class="pub" id="pub-sensetag">
+          <button class="thumb slides" type="button" data-paper="SenseTag" aria-label="Figure 1 of 3 from the SenseTag paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/sensetag-1.webp" width="1100" height="162" alt="SenseTag overview: a carrier emitter, the SenseTag, BLE advertisements relayed by data mules to Apple’s Find My server, and a backend that downloads and decrypts location and sensor reports.">
+            <img class="slide" data-fit="contain" src="images/papers/sensetag-2.webp" width="517" height="317" alt="SenseTag experiment setup: a USRP B200 carrier emitter and the SenseTag baseband platform with a temperature and humidity sensor." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/sensetag-3.webp" width="655" height="334" alt="The FindMy dashboard showing a tag’s latest temperature reading of 24 °C." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3><span class="tag">[SenseTag]</span>Demo: Ubiquitous Battery-free Sensing AirTags</h3>
+            <p class="authors"><strong>Spanddhana Sara</strong>, Dhairya Shah, Pramuka Sooriya Patabandige, Rajashekar Reddy Chinthalapani, Ambuj Varshney</p>
+            <p class="venue"><b>ACM MobiSys 2026</b> · Demo</p>
+            <ul class="badges"><li class="badge lead">Lead author</li></ul>
+            <div class="pub-links">
+              <a href="https://dl.acm.org/doi/10.1145/3812835.3814966">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <!-- TODO: add a project website link for SenseTag if there is one -->
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@inproceedings{sara2026sensetag,
+  title     = {Demo: Ubiquitous Battery-free Sensing AirTags},
+  author    = {Sara, Spanddhana and Shah, Dhairya and Sooriya Patabandige, Pramuka and Chinthalapani, Rajashekar Reddy and Varshney, Ambuj},
+  booktitle = {Proceedings of the 24th Annual International Conference on Mobile Systems, Applications and Services (MobiSys Companion '26)},
+  year      = {2026},
+  doi       = {10.1145/3812835.3814966}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+
+        <!-- ZeCoST -->
+        <li class="pub" id="pub-zecost">
+          <button class="thumb slides" type="button" data-paper="ZeCoST" aria-label="Figure 1 of 4 from the ZeCoST paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/zecost-1.webp" width="1009" height="298" alt="Overview of ZeCoST: sensors directly modulate a tunnel diode oscillator, which upconverts their baseband signals into a mixed RF signal picked up by a receiver.">
+            <img class="slide" data-fit="contain" src="images/papers/zecost-2.webp" width="351" height="375" alt="The ZeCoST prototype: a purple tunnel diode oscillator board with an antenna and attached sensors." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/zecost-3.webp" width="1026" height="367" alt="RF spectrum showing concurrent ultrasound and LiFi sensor signals upconverted as sidebands around 868 MHz." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/zecost-4.webp" width="993" height="284" alt="Indoor range evaluation: received signal strength against distance up to 24 m." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3><span class="tag">[ZeCoST]</span>WiP: ZeCoST: Zero-Compute Streaming Sensors using Tunnel Diodes</h3>
+            <p class="authors">Rajashekar Reddy Chinthalapani, Pramuka Sooriya Patabandige, Dhairya Shah, Savitha Viswanadh Kandala, <strong>Spanddhana Sara</strong>, Ambuj Varshney</p>
+            <p class="venue"><b>ACM MobiCom 2026</b> · Work-in-progress poster</p>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1145/3795866.3844791">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@inproceedings{chinthalapani2026zecost,
+  title     = {WiP: ZeCoST: Zero-Compute Streaming Sensors using Tunnel Diodes},
+  author    = {Chinthalapani, Rajashekar Reddy and Sooriya Patabandige, Pramuka and Shah, Dhairya and Kandala, Savitha Viswanadh and Sara, Spanddhana and Varshney, Ambuj},
+  booktitle = {Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking (MobiCom '26)},
+  pages     = {1706--1709},
+  year      = {2026},
+  doi       = {10.1145/3795866.3844791}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+
+        <!-- M² streaming demo -->
+        <li class="pub" id="pub-m2demo">
+          <button class="thumb slides" type="button" data-paper="M² streaming demo" aria-label="Figure 1 of 3 from the M² streaming demo paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/m2demo-1.webp" width="413" height="263" alt="The M² transceiver prototype used in the demonstration.">
+            <img class="slide" data-fit="contain" src="images/papers/m2demo-3.webp" width="1026" height="480" alt="Live dashboard on an SDR comparing the stability of M² against a classical tunnel diode oscillator." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/m2demo-4.webp" width="784" height="269" alt="Speech quality of audio streamed over an M²-to-M² link, plotted against distance up to 35 m." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3>Demo: Enabling Low-power Data Streaming through Microwatt Microwave Transceivers</h3>
+            <p class="authors">Dhairya Shah*, Pramuka Sooriya Patabandige*, Rajashekar Reddy Chinthalapani, <strong>Spanddhana Sara</strong>, Prabal Dutta, Ambuj Varshney</p>
+            <p class="venue"><b>ACM MobiCom 2026</b> · Demo · *Equal contribution</p>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1145/3795866.3848446">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <!-- TODO: add a Website link for this demo if there is one -->
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@inproceedings{shah2026m2demo,
+  title     = {Demo: Enabling Low-power Data Streaming through Microwatt Microwave Transceivers},
+  author    = {Shah, Dhairya and Sooriya Patabandige, Pramuka and Chinthalapani, Rajashekar Reddy and Sara, Spanddhana and Dutta, Prabal and Varshney, Ambuj},
+  booktitle = {Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking (MobiCom '26)},
+  year      = {2026},
+  doi       = {10.1145/3795866.3848446}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+
+        <!-- GateHaul -->
+        <li class="pub" id="pub-gatehaul">
+          <button class="thumb slides" type="button" data-paper="GateHaul" aria-label="Figure 1 of 4 from the GateHaul paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/gatehaul-1.webp" width="1100" height="213" alt="GateHaul architecture: conventional and backscatter transmitters send to the GateHaul gateway, which hands data to data mules and a backhauling network through Apple’s Find My.">
+            <img class="slide" data-fit="contain" src="images/papers/gatehaul-2.webp" width="1040" height="790" alt="GateHaul experimental setup: a 915 MHz conventional transmitter, an 868 MHz carrier emitter, a backscatter tag, a Raspberry Pi gateway, a data fetcher and a spectrum analyzer." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/gatehaul-3.webp" width="1080" height="830" alt="Spectra of the two transmitted signals, carrying the data “AB” and “HELLO”." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/gatehaul-4.webp" width="900" height="480" alt="Bytes received versus bytes sent for 1, 3 and 5 backhaul transmissions." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3><span class="tag">[GateHaul]</span>GateHaul: A Gateway Architecture using Backhauling Networks to Address the Connectivity Challenges of Embedded Systems</h3>
+            <p class="authors"><strong>Spanddhana Sara</strong>, Moteen Shah, Dhairya Shah, Rajashekar Reddy Chinthalapani, Ambuj Varshney</p>
+            <p class="venue"><b>ACM MobiCom 2024</b> · Demo</p>
+            <ul class="badges"><li class="badge lead">Lead author</li></ul>
+            <div class="pub-links">
+              <a href="https://dl.acm.org/doi/10.1145/3636534.3698868">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <!-- TODO: add a project website link for GateHaul if there is one -->
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@inproceedings{sara2024gatehaul,
+  title     = {GateHaul: A Gateway Architecture using Backhauling Networks to Address the Connectivity Challenges of Embedded Systems},
+  author    = {Sara, Spanddhana and Shah, Moteen and Shah, Dhairya and Chinthalapani, Rajashekar Reddy and Varshney, Ambuj},
+  booktitle = {Proceedings of the 30th Annual International Conference on Mobile Computing and Networking (MobiCom '24)},
+  year      = {2024},
+  doi       = {10.1145/3636534.3698868}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="pubs-sub">Earlier work: air quality sensing</h3>
+      <ul class="pubs">
+        <li class="pub" id="pub-pm">
+          <button class="thumb slides" type="button" data-paper="PM monitoring" aria-label="Figure 1 of 4 from the PM monitoring paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/pm-1.webp" width="1100" height="472" alt="Fig. 1: block architecture of the PM monitoring device (SDS011, SHT21, RTC and GPS modules around an ESP32, sending over MQTT) and its circuit board.">
+            <img class="slide" data-fit="contain" src="images/papers/pm-2.webp" width="752" height="760" alt="Deployment plan: monitoring nodes across a grid over Gachibowli, Hyderabad, coloured by location type." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/pm-3.webp" width="732" height="760" alt="A monitoring device installed in the field, in a blue weatherproof enclosure." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/pm-4.webp" width="1100" height="728" alt="The web dashboard showing live air quality readings from every node on a map." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3>Development of End-to-End Low-Cost IoT System for Densely Deployed PM Monitoring Network: An Indian Case Study</h3>
+            <p class="authors">Ayu Parmar, <strong>Spanddhana Sara</strong>, Ayush Kumar Dwivedi, C. Rajashekar Reddy, Ishan Patwardhan, Sai Dinesh Bijjam, Sachin Chaudhari, K. S. Rajan, Kavita Vemuri</p>
+            <p class="venue"><b>Frontiers in the Internet of Things</b> · Vol. 3 · 2024 · Journal</p>
+            <div class="pub-links">
+              <a href="https://doi.org/10.3389/friot.2024.1332322">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@article{parmar2024pm,
+  title   = {Development of end-to-end low-cost {IoT} system for densely deployed {PM} monitoring network: an {Indian} case study},
+  author  = {Parmar, Ayu and Sara, Spanddhana and Dwivedi, Ayush Kumar and Reddy, C. Rajashekar and Patwardhan, Ishan and Bijjam, Sai Dinesh and Chaudhari, Sachin and Rajan, K. S. and Vemuri, Kavita},
+  journal = {Frontiers in the Internet of Things},
+  volume  = {3},
+  pages   = {1332322},
+  year    = {2024},
+  doi     = {10.3389/friot.2024.1332322}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+        <li class="pub" id="pub-air">
+          <button class="thumb slides" type="button" data-paper="IEEE Access" aria-label="Figure 1 of 3 from the IEEE Access paper. Show next figure.">
+            <img class="slide is-active" data-fit="contain" src="images/papers/access-1.webp" width="1059" height="393" alt="Two MegaSense devices, a Prana Air device and an Aeroqual reference instrument mounted on the roof of a street car for mobile sensing.">
+            <img class="slide" data-fit="contain" src="images/papers/access-2.webp" width="1100" height="420" alt="The IoT device types used: the MegaSense device, the Prana Air device and the Aeroqual reference instrument, with their sensing components labelled." loading="lazy">
+            <img class="slide" data-fit="contain" src="images/papers/access-3.webp" width="1100" height="508" alt="Maps of Hyderabad showing CO and NO2 measured along the driving route on 4 January, with emission spikes marked in darker colours." loading="lazy">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div>
+            <h3>The Application of Mobile Sensing to Detect CO and NO₂ Emission Spikes in Polluted Cities</h3>
+            <p class="authors"><strong>Spanddhana Sara</strong>, Andrew Rebeiro-Hargrave, Ayu Parmar, Pak Lun Fung, Ishan Patwardhan, Samu Varjonen, C. Rajashekar Reddy, Sachin Chaudhari, Sasu Tarkoma</p>
+            <p class="venue"><b>IEEE Access</b> · Vol. 11 · 2023 · Journal</p>
+            <ul class="badges"><li class="badge lead">Lead author</li></ul>
+            <div class="pub-links">
+              <a href="https://doi.org/10.1109/ACCESS.2023.3297874">Paper<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <details class="bib"><summary><svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</summary>
+                <div class="bib-body"><button class="copy" type="button">Copy</button><pre>@article{sara2023mobile,
+  title   = {The Application of Mobile Sensing to Detect {CO} and {NO$_2$} Emission Spikes in Polluted Cities},
+  author  = {Sara, Spanddhana and Rebeiro-Hargrave, Andrew and Parmar, Ayu and Fung, Pak Lun and Patwardhan, Ishan and Varjonen, Samu and Reddy, C. Rajashekar and Chaudhari, Sachin and Tarkoma, Sasu},
+  journal = {IEEE Access},
+  volume  = {11},
+  pages   = {79624--79635},
+  year    = {2023},
+  doi     = {10.1109/ACCESS.2023.3297874}
+}</pre></div>
+              </details>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <p class="pubs-note">Figures come from the papers themselves (GateHaul’s from its demo poster), credited to their authors. The full list lives on <a href="https://scholar.google.com/citations?user=dv7c888AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BACKGROUND ================= -->
+<section class="section" id="background" aria-labelledby="bg-h">
+  <div class="wrap">
+    <div class="margin-head"><div>
+      <svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg>
+      <h2 id="bg-h">Background</h2>
+      <p>How I got from air pollution sensors to low-power systems.</p>
+    </div></div>
+
+    <div class="timelines">
+      <div>
+        <h3>Education</h3>
+        <ol class="timeline">
+          <li class="now">
+            <div class="when">Jan 2026 – now</div>
+            <div class="what">PhD in Computer Science</div>
+            <div class="where">National University of Singapore</div>
+            <div class="detail">WEISER Lab, advised by Prof. Ambuj Varshney.</div>
+          </li>
+          <li>
+            <!-- TODO: add the MS start year -->
+            <div class="when">Completed Jul 2024</div>
+            <div class="what">MS by Research, Electronics and Communication Engineering</div>
+            <div class="where">IIIT Hyderabad</div>
+            <div class="detail">Thesis: <em>Air Pollution Monitoring in Urban Areas Using Low-Cost IoT Devices: ML-based Calibration and Mobile Sensing.</em></div>
+          </li>
+          <li>
+            <!-- TODO: add the B.Tech start year -->
+            <div class="when">Completed Sep 2020</div>
+            <div class="what">B.Tech, Electronics and Communication Engineering</div>
+            <div class="where">GNITS, Jawaharlal Nehru Technological University Hyderabad</div>
+            <div class="detail">Final-year project at IIIT Hyderabad with Prof. Sachin Chaudhari: an IoT transport system deployed on college buses.</div>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <h3>Experience and awards</h3>
+        <ol class="timeline">
+          <li>
+            <div class="when">2026</div>
+            <div class="what">Awards</div>
+            <div class="detail">Best Poster Runner-Up, MobiSys 2026 · Honorable Mention, ISLPED 2026 design contest · ASSET Symposium scholarship · N2Women Travel Grants for MobiSys 2026 and MobiCom 2026 · NUS PhD Research Scholarship</div>
+          </li>
+          <li>
+            <!-- TODO: your brief says "research intern"; your CV says "Research Assistant". Confirm the title. -->
+            <div class="when">Jan 2024 – Jan 2026</div>
+            <div class="what">Research Assistant</div>
+            <div class="where">National University of Singapore · Prof. Ambuj Varshney</div>
+            <div class="detail">Led GateHaul, a gateway for low-power IoT systems built on Apple's Find My protocol and backscatter.</div>
+          </li>
+          <li>
+            <div class="when">May 2024</div>
+            <div class="what">Design patent co-holder</div>
+            <div class="where">Smart Noise Pollution Monitoring Device, Design No. 389013-001</div>
+            <div class="detail">Co-held with students I mentored.</div>
+          </li>
+          <li>
+            <div class="when">Jun – Aug 2023</div>
+            <div class="what">Trainee (3-month internship)</div>
+            <div class="where">University of Helsinki · Prof. Sasu Tarkoma</div>
+            <div class="detail">Ran ML applications on Raspberry Pi, Google Coral and Arduino for a Digital Twin project.</div>
+          </li>
+          <li>
+            <div class="when">Jan 2020 – May 2023</div>
+            <div class="what">Research Assistant</div>
+            <div class="where">IIIT Hyderabad · Prof. Sachin Chaudhari</div>
+            <div class="detail">Calibrated low-cost air pollution sensors with ML, built a low-cost monitor, and analysed about 2.5 years of data from 50 devices.</div>
+          </li>
+          <li>
+            <!-- TODO: add years for the Helsinki & Slush competitions and the TCS EngiNX result -->
+            <div class="when">Earlier</div>
+            <div class="what">Other honours</div>
+            <div class="detail">Winner, Environmental Sensing Project Competition (University of Helsinki &amp; Slush) · Top 8, “Venture with Air” hackathon (University of Helsinki &amp; Slush) · IHub Scholarship at IIIT Hyderabad, 2021–2023 · Top 25, TCS EngiNX · NTSE Scholarship</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENTORING ================= -->
+<section class="section" id="mentoring" aria-labelledby="mentor-h">
+  <div class="wrap">
+    <div class="margin-head"><div>
+      <svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg>
+      <h2 id="mentor-h">Mentoring and community</h2>
+      <p>Passing it on, one ESP32 at a time.</p>
+    </div></div>
+
+    <ul class="roles">
+      <li>
+        <span class="what">Marketing Chair, NUS ACM-W</span>
+        <span class="where">NUS</span>
+        <span class="detail">Helping revive the chapter and find the people who will keep it going.</span>
+      </li>
+      <li>
+        <span class="what">Undergraduate mentoring</span>
+        <span class="where">NUS · CP2107 and Odyssey</span>
+        <span class="detail">Mentoring undergraduates on research projects through the CP2107 and Odyssey programmes.</span>
+      </li>
+      <li>
+        <span class="what">Research assistant supervision</span>
+        <span class="where">NUS · WEISER Lab</span>
+        <span class="detail">Supervising research assistants on BLE backscatter and ESP32 projects.</span>
+      </li>
+      <li>
+        <span class="what">Student mentoring</span>
+        <span class="where">IIIT Hyderabad</span>
+        <span class="detail">Mentored bachelor’s and master’s students at IIIT Hyderabad.</span>
+      </li>
+      <li>
+        <span class="what">Teaching assistant</span>
+        <span class="where">IIIT Hyderabad · 2020–2022</span>
+        <span class="detail">Communication Theory (Monsoon 2020), Communication and Controls in IoT (Spring 2021), Embedded Systems Workshop (Monsoon 2022).</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <div class="sign">Say hello.</div>
+      <p class="small">Happy to talk about backscatter, low-power systems, or anything with an antenna on it.</p>
+      <ul class="contact" aria-label="Contact and profiles">
+        <li><a href="mailto:spanddhanasara@u.nus.edu"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=dv7c888AAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/spanddhana-sara"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/spanddhana-sara"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
+        <li class="cv"><a href="cv.pdf"><svg aria-hidden="true"><use href="#i-file"/></svg>CV</a></li>
+      </ul>
+    </div>
+    <div class="small">
+      <!-- Update this date whenever you edit the site -->
+      Last updated <time datetime="2026-12-11">11 December 2026</time><br>
+      Plain HTML and CSS. No batteries were harmed.
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=20261211m" defer></script>
+</body>
+</html>

@@ -6,6 +6,9 @@
   const toggle = document.querySelector('.theme-toggle');
   const setTheme = (t) => {
     root.dataset.theme = t;
+    // S² tab icon: dark tile on the light theme, lavender tile on the dark theme
+    const fav = document.getElementById('favicon');
+    if (fav) fav.href = `assets/favicon-${t === 'dark' ? 'dark' : 'light'}.svg`;
     if (toggle) toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   };
   setTheme(root.dataset.theme || 'light');
@@ -224,6 +227,25 @@
       const r = sketchHero.getBoundingClientRect();
       pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now(), w: Math.random() * 0.8, j: (Math.random() - 0.5) * 0.8 });
       if (!drawing) { drawing = true; requestAnimationFrame(draw); }
+    });
+  }
+
+  /* Off the bench: each sketch is "drawn" in as it scrolls into view (a pencil line sweeps across,
+     graphite first, then the real photo), and tilts gently towards the cursor like a sheet of paper. */
+  const arts = document.querySelectorAll('.gallery .art');
+  if (arts.length && !calm && 'IntersectionObserver' in window) {
+    arts.forEach((a, i) => { a.classList.add('will-draw'); a.style.setProperty('--d', `${(i % 3) * 140}ms`); });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    arts.forEach((a) => io.observe(a));
+    if (finePointer) arts.forEach((a) => {
+      a.addEventListener('pointermove', (e) => {
+        const r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        a.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`); a.style.setProperty('--ry', `${(x * 9).toFixed(2)}deg`);
+        a.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`); a.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
+      });
+      a.addEventListener('pointerleave', () => { a.style.setProperty('--rx', '0deg'); a.style.setProperty('--ry', '0deg'); });
     });
   }
 

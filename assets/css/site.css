@@ -700,3 +700,29 @@ header nav a, .contact a, .theme-toggle, .btn-ghost, .filters button, .pub-links
 /* small links under a role (e.g. NUS ACM-W) */
 .role-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 0.9rem; }
 .role-links a { font-weight: 500; }
+
+/* ---------- Off the bench: sketches draw themselves in, then tilt like paper ---------- */
+.gallery .art { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 220ms var(--ease-out); transform-style: preserve-3d; }
+.art button { position: relative; }
+.art button::before {          /* soft sheen that follows the cursor */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.28), transparent 55%);
+  transition: opacity 240ms ease;
+}
+.art:hover button::before { opacity: 1; }
+.art.will-draw button { opacity: 0; transform: translateY(26px) rotate(-1deg); }
+.art.will-draw img { clip-path: inset(0 100% 0 0); filter: grayscale(1) contrast(2.2) brightness(1.15); }
+.art.will-draw button::after {  /* the pencil line that sweeps across */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; z-index: 2; border-radius: 3px;
+  background: var(--lav); box-shadow: 0 0 12px var(--lav); opacity: 0; pointer-events: none;
+}
+.art.will-draw.is-drawn button { opacity: 1; transform: none; transition: opacity 450ms ease var(--d), transform 800ms var(--ease-out) var(--d); }
+.art.will-draw.is-drawn img {
+  clip-path: inset(0 0 0 0); filter: none;
+  transition: clip-path 1100ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d) + 150ms), filter 1200ms ease calc(var(--d) + 1000ms), transform 500ms var(--ease-out);
+}
+.art.will-draw.is-drawn button::after { animation: pencil-sweep 1100ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d) + 150ms) both; }
+@keyframes pencil-sweep {
+  0% { left: 0; opacity: 0; } 10% { opacity: 1; } 88% { opacity: 1; } 100% { left: calc(100% - 3px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery .art { transform: none; } }

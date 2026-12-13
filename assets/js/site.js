@@ -120,7 +120,7 @@
   });
 
   /* Cursor: a dot that sticks to the pointer and a springy ring that chases it, squashing and
-     stretching with speed. It becomes a caret over text, swells over links, says "next"/"view"
+     stretching with speed. It becomes a caret over text, swells over links, says "next"
      over figures and sketches, tugs buttons towards it, and pops a little burst on click.
      Mouse only; off under reduced motion, where the normal cursor stays. */
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -173,7 +173,7 @@
 
     document.addEventListener('pointerover', (e) => {
       const t = e.target instanceof Element ? e.target : null; if (!t) return;
-      const text = t.closest('.slides') ? 'next' : t.closest('.art button') ? 'view' : '';
+      const text = t.closest('.slides') ? 'next' : '';
       const link = !text && t.closest('a, button, summary, label, [role="button"]');
       const reading = !text && !link && t.closest('p, h1, h2, h3, li, figcaption, time, .detail, .where, .what, .authors, .venue');
       cur.classList.toggle('has-label', !!text);
@@ -230,21 +230,32 @@
     });
   }
 
-  /* Gallery lightbox */
+  /* Gallery lightbox: an album. Arrows (on screen or keyboard) step through the sketches. */
   const box = document.querySelector('.lightbox');
   if (box) {
-    const big = box.querySelector('img');
-    const cap = box.querySelector('p');
-    document.querySelectorAll('.art button').forEach((b) => {
-      b.addEventListener('click', () => {
-        const img = b.querySelector('img');
-        big.src = img.currentSrc || img.src;            // show the sketch straight away
-        if (img.dataset.full) { const hi = new Image(); hi.onload = () => { if (box.open) big.src = hi.src; }; hi.src = img.dataset.full; }
-        big.alt = img.alt;
-        cap.textContent = b.closest('figure').querySelector('figcaption')?.textContent.trim() || '';
-        box.showModal();
-      });
+    const big = box.querySelector('img'), cap = box.querySelector('p'), count = box.querySelector('.count');
+    const items = [...document.querySelectorAll('.art button')];
+    let at = 0;
+    const show = (i) => {
+      at = (i + items.length) % items.length;
+      const img = items[at].querySelector('img');
+      big.src = img.currentSrc || img.src;            // show straight away, then swap in the full size
+      if (img.dataset.full) { const hi = new Image(), want = at; hi.onload = () => { if (box.open && at === want) big.src = hi.src; }; hi.src = img.dataset.full; }
+      big.alt = img.alt;
+      cap.textContent = items[at].closest('figure').querySelector('figcaption')?.textContent.trim() || '';
+      if (count) count.textContent = `${at + 1} / ${items.length}`;
+      const next = items[(at + 1) % items.length].querySelector('img'); if (next.dataset.full) new Image().src = next.dataset.full;
+    };
+    items.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
+    box.querySelector('.prev').addEventListener('click', () => show(at - 1));
+    box.querySelector('.next').addEventListener('click', () => show(at + 1));
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(at + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(at - 1); }
     });
+    let x0 = null;                                     // swipe on phones
+    box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
     box.querySelector('.close').addEventListener('click', () => box.close());
     box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   }

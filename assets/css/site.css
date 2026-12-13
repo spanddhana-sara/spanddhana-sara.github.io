@@ -508,10 +508,22 @@ a.chip:hover { border-color: var(--lav); }
   border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh;
 }
 .lightbox[open] { opacity: 1; transform: none; }
-.lightbox::backdrop { background: rgb(14 12 20 / 0.82); }
-.lightbox[open]::backdrop { background: rgb(14 12 20 / 0.78); }
-.lightbox img { max-height: 88vh; width: auto; border-radius: 14px; margin: 0 auto; }
+.lightbox::backdrop { background: rgb(14 12 20 / 0.92); backdrop-filter: blur(6px); }
+
+.lightbox img { max-height: calc(100vh - 150px); width: auto; border-radius: 14px; margin: 56px auto 0; }
 .lightbox p { color: #eeebf6; text-align: center; margin-top: 12px; }
+.lightbox .nav-btn {
+  position: fixed; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.25); background: rgb(20 18 28 / 0.6); color: #fff; cursor: pointer;
+  display: grid; place-items: center; transition: background-color 160ms ease, scale 160ms var(--ease-out);
+}
+.lightbox .nav-btn:hover { background: var(--lav); color: #1b1828; }
+.lightbox .nav-btn:active { scale: 0.94; }
+.lightbox .nav-btn:focus-visible, .lightbox .close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lightbox .prev { left: max(16px, 3vw); }
+.lightbox .next { right: max(16px, 3vw); }
+.lightbox .count { position: fixed; top: 28px; left: 50%; translate: -50% 0; color: rgb(255 255 255 / 0.75); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .lightbox .nav-btn { top: auto; bottom: 18px; translate: none; width: 48px; height: 48px; } }
 .lightbox .close {
   position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.25); background: rgb(20 18 28 / 0.6); color: #fff; cursor: pointer;

@@ -238,10 +238,11 @@
     const items = [...document.querySelectorAll('.art button')];
     const n = items.length;
     const cards = items.map((b, i) => {
-      const src = b.querySelector('img'), img = document.createElement('img');
-      img.alt = src.alt; img.dataset.full = src.dataset.full || ''; img.decoding = 'async';
-      img.addEventListener('click', (e) => { e.stopPropagation(); if (i !== at) show(i); });
-      ring.appendChild(img); return img;
+      const src = b.querySelector('img'), card = document.createElement('div'), img = document.createElement('img');
+      card.className = 'card'; img.alt = src.alt; card.dataset.full = src.dataset.full || ''; img.decoding = 'async';
+      card.appendChild(img);
+      card.addEventListener('click', (e) => { e.stopPropagation(); if (i !== at) show(i); });
+      ring.appendChild(card); return card;
     });
     let at = 0;
     const narrow = () => innerWidth < 640;
@@ -250,15 +251,14 @@
         let o = ((i - at) % n + n) % n; if (o > n / 2) o -= n;          // shortest way round the circle
         const d = Math.abs(o), s = Math.sign(o), step = narrow() ? 62 : 54;
         img.style.transform = `translate(-50%, -50%) translateX(${s * Math.min(d, 2) * step}%) translateZ(${-d * 380}px) rotateY(${-s * Math.min(d, 2) * 34}deg)`;
-        img.style.opacity = d === 0 ? 1 : d === 1 ? (calm ? 0 : 1) : 0;
-        img.style.filter = d === 0 ? 'none' : 'brightness(0.42) saturate(0.7)';
+        img.style.opacity = d === 0 ? 1 : d === 1 ? (calm ? 0 : 0.28) : 0;   // side sketches sink into the dark
         img.style.zIndex = String(10 - d);
         img.style.pointerEvents = d <= 1 ? 'auto' : 'none';
         img.classList.toggle('is-front', d === 0);
         img.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
       });
     };
-    const load = (i) => { const c = cards[(i + n) % n], s = items[(i + n) % n].querySelector('img'); if (!c.src) c.src = s.currentSrc || s.src; if (c.dataset.full) { const hi = new Image(); hi.onload = () => { c.src = hi.src; }; hi.src = c.dataset.full; c.dataset.full = ''; } };
+    const load = (i) => { const c = cards[(i + n) % n], im = c.querySelector('img'), s = items[(i + n) % n].querySelector('img'); if (!im.getAttribute('src')) im.src = s.currentSrc || s.src; if (c.dataset.full) { const hi = new Image(); hi.onload = () => { im.src = hi.src; }; hi.src = c.dataset.full; c.dataset.full = ''; } };
     const show = (i) => {
       at = ((i % n) + n) % n;
       [at, at - 1, at + 1, at + 2, at - 2].forEach(load);
@@ -269,6 +269,7 @@
     items.forEach((b, i) => b.addEventListener('click', () => {
       cards.forEach((c) => { c.style.transition = 'none'; });           // open straight onto the clicked sketch
       show(i); box.showModal(); ring.offsetWidth; cards.forEach((c) => { c.style.transition = ''; });
+      const curEl = document.querySelector('.cursor'); if (curEl) box.append(curEl);   // the album sits in the top layer; bring the cursor with it
     }));
     box.querySelector('.prev').addEventListener('click', () => show(at - 1));
     box.querySelector('.next').addEventListener('click', () => show(at + 1));
@@ -282,5 +283,6 @@
     box.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
     box.querySelector('.close').addEventListener('click', () => box.close());
     box.addEventListener('click', (e) => { if (e.target === box || e.target === ring) box.close(); });
+    box.addEventListener('close', () => { const curEl = box.querySelector('.cursor'); if (curEl) document.body.append(curEl); });
   }
 })();

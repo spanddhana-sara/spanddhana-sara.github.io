@@ -230,33 +230,57 @@
     });
   }
 
-  /* Gallery lightbox: an album. Arrows (on screen or keyboard) step through the sketches. */
+  /* Gallery lightbox: an album on a ring. The sketches sit on an imaginary circle; "next" turns it,
+     so the front sketch glides back and to the side while its neighbour swings forward. */
   const box = document.querySelector('.lightbox');
   if (box) {
-    const big = box.querySelector('img'), cap = box.querySelector('p'), count = box.querySelector('.count');
+    const ring = box.querySelector('.ring'), cap = box.querySelector('p'), count = box.querySelector('.count');
     const items = [...document.querySelectorAll('.art button')];
+    const n = items.length;
+    const cards = items.map((b, i) => {
+      const src = b.querySelector('img'), img = document.createElement('img');
+      img.alt = src.alt; img.dataset.full = src.dataset.full || ''; img.decoding = 'async';
+      img.addEventListener('click', (e) => { e.stopPropagation(); if (i !== at) show(i); });
+      ring.appendChild(img); return img;
+    });
     let at = 0;
-    const show = (i) => {
-      at = (i + items.length) % items.length;
-      const img = items[at].querySelector('img');
-      big.src = img.currentSrc || img.src;            // show straight away, then swap in the full size
-      if (img.dataset.full) { const hi = new Image(), want = at; hi.onload = () => { if (box.open && at === want) big.src = hi.src; }; hi.src = img.dataset.full; }
-      big.alt = img.alt;
-      cap.textContent = items[at].closest('figure').querySelector('figcaption')?.textContent.trim() || '';
-      if (count) count.textContent = `${at + 1} / ${items.length}`;
-      const next = items[(at + 1) % items.length].querySelector('img'); if (next.dataset.full) new Image().src = next.dataset.full;
+    const narrow = () => innerWidth < 640;
+    const place = () => {
+      cards.forEach((img, i) => {
+        let o = ((i - at) % n + n) % n; if (o > n / 2) o -= n;          // shortest way round the circle
+        const d = Math.abs(o), s = Math.sign(o), step = narrow() ? 62 : 54;
+        img.style.transform = `translate(-50%, -50%) translateX(${s * Math.min(d, 2) * step}%) translateZ(${-d * 380}px) rotateY(${-s * Math.min(d, 2) * 34}deg)`;
+        img.style.opacity = d === 0 ? 1 : d === 1 ? (calm ? 0 : 1) : 0;
+        img.style.filter = d === 0 ? 'none' : 'brightness(0.42) saturate(0.7)';
+        img.style.zIndex = String(10 - d);
+        img.style.pointerEvents = d <= 1 ? 'auto' : 'none';
+        img.classList.toggle('is-front', d === 0);
+        img.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      });
     };
-    items.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
+    const load = (i) => { const c = cards[(i + n) % n], s = items[(i + n) % n].querySelector('img'); if (!c.src) c.src = s.currentSrc || s.src; if (c.dataset.full) { const hi = new Image(); hi.onload = () => { c.src = hi.src; }; hi.src = c.dataset.full; c.dataset.full = ''; } };
+    const show = (i) => {
+      at = ((i % n) + n) % n;
+      [at, at - 1, at + 1, at + 2, at - 2].forEach(load);
+      place();
+      cap.textContent = items[at].closest('figure').querySelector('figcaption')?.textContent.trim() || '';
+      if (count) count.textContent = `${at + 1} / ${n}`;
+    };
+    items.forEach((b, i) => b.addEventListener('click', () => {
+      cards.forEach((c) => { c.style.transition = 'none'; });           // open straight onto the clicked sketch
+      show(i); box.showModal(); ring.offsetWidth; cards.forEach((c) => { c.style.transition = ''; });
+    }));
     box.querySelector('.prev').addEventListener('click', () => show(at - 1));
     box.querySelector('.next').addEventListener('click', () => show(at + 1));
     box.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(at + 1); }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(at - 1); }
     });
+    addEventListener('resize', () => { if (box.open) place(); });
     let x0 = null;                                     // swipe on phones
     box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     box.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
     box.querySelector('.close').addEventListener('click', () => box.close());
-    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('click', (e) => { if (e.target === box || e.target === ring) box.close(); });
   }
 })();
